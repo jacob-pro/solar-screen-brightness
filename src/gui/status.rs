@@ -79,7 +79,7 @@ fn display_apply_results(results: &ApplyResults, ui: &mut egui::Ui) {
             ui.end_row();
 
             results.monitors.iter().for_each(|monitor| {
-                ui.label(&monitor.properties.device_name);
+                ui.label(&monitor.properties.friendly_device_name);
                 if let Some(brightness) = &monitor.brightness {
                     ui.label(format!("{}%", brightness.brightness_day));
                     ui.label(format!("{}%", brightness.brightness_night));

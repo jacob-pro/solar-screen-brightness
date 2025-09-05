@@ -16,7 +16,7 @@ path = "src/cli.rs"
 
 [dependencies]
 anyhow = "1.0.43"
-brightness = { version = "0.5.0", default-features = false }
+brightness = { version = "0.8.0", default-features = false }
 cfg-if = "1.0.0"
 chrono = "0.4"
 clap = { version = "4.3.11", features = ["derive"] }
@@ -46,7 +46,10 @@ validator = { version = "0.16.1", features = ["derive"] }
 wildmatch = "2.1.1"
 
 [target.'cfg(windows)'.dependencies]
-win32-utils = { git = "https://github.com/jacob-pro/win32-utils", features = ["window", "instance"], rev = "12cb15c0c2d249ff0de6e0249466dbff20448871" }
+win32-utils = { git = "https://github.com/jacob-pro/win32-utils", features = [
+    "window",
+    "instance",
+], rev = "12cb15c0c2d249ff0de6e0249466dbff20448871" }
 console = "0.15.7"
 
 [target.'cfg(windows)'.dependencies.windows]
@@ -57,7 +60,7 @@ features = [
     "Win32_System_LibraryLoader",
     "Win32_Graphics_Gdi",
     "Win32_System_Console",
-    "Win32_System_RemoteDesktop"
+    "Win32_System_RemoteDesktop",
 ]
 
 [target.'cfg(unix)'.dependencies]

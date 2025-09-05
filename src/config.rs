@@ -39,6 +39,8 @@ pub struct SsbConfig {
 pub enum MonitorProperty {
     DeviceName,
     #[cfg(windows)]
+    FriendlyDeviceName,
+    #[cfg(windows)]
     DeviceDescription,
     #[cfg(windows)]
     DeviceKey,
@@ -50,6 +52,8 @@ impl MonitorProperty {
     pub fn as_str(&self) -> &'static str {
         match self {
             MonitorProperty::DeviceName => "Name",
+            #[cfg(windows)]
+            MonitorProperty::FriendlyDeviceName => "Friendly Name",
             #[cfg(windows)]
             MonitorProperty::DeviceDescription => "Description",
             #[cfg(windows)]

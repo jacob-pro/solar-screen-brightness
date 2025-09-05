@@ -43,6 +43,8 @@ pub struct MonitorResult {
 pub struct MonitorProperties {
     pub device_name: String,
     #[cfg(windows)]
+    pub friendly_device_name: String,
+    #[cfg(windows)]
     pub device_description: String,
     #[cfg(windows)]
     pub device_key: String,
@@ -204,6 +206,8 @@ impl MonitorProperties {
         Self {
             device_name: device.device_name().unwrap(),
             #[cfg(windows)]
+            friendly_device_name: device.friendly_device_name().unwrap(),
+            #[cfg(windows)]
             device_description: device.device_description().unwrap(),
             #[cfg(windows)]
             device_key: device.device_registry_key().unwrap(),
@@ -217,6 +221,10 @@ impl MonitorProperties {
         map.insert(MonitorProperty::DeviceName, &self.device_name);
         #[cfg(windows)]
         {
+            map.insert(
+                MonitorProperty::FriendlyDeviceName,
+                &self.friendly_device_name,
+            );
             map.insert(MonitorProperty::DeviceDescription, &self.device_description);
             map.insert(MonitorProperty::DeviceKey, &self.device_key);
             map.insert(MonitorProperty::DevicePath, &self.device_path);
